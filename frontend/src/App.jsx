@@ -1,3 +1,5 @@
+/** App.jsx */
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Header from "./components/Header.jsx";
 import SearchBar from "./components/SearchBar.jsx";

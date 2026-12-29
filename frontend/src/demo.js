@@ -1,6 +1,7 @@
 // Demo mode: lets the site work on Vercel with no backend at all.
 // It searches the small bundled sample catalog with simple synonym matching - it does NOT use
 // CLIP. The UI labels this clearly so nobody mistakes it for the real model.
+/** demo.js */
 
 const CATEGORY_WORDS = {
   sofa: ["sofa", "couch", "settee", "loveseat", "sectional"],
