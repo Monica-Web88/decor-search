@@ -121,42 +121,6 @@ into sub-folders per category.
 
 The frontend deploys to **Vercel**. The backend deploys to **Hugging Face Spaces** (free CPU, Docker) or Render.
 
-### Why the backend is not on Vercel
-
-CLIP needs PyTorch, which is far larger than Vercel's serverless function size limit, and it needs the model loaded
-in memory. Vercel is great for the React app; the model has to live on a host that runs containers.
-
-### Step A: backend on Hugging Face Spaces
-
-1. Complete section 2 so that `backend/data/` contains the built index.
-2. Create a Space (SDK: **Docker**, hardware: CPU basic).
-3. Copy these into the Space repo: `app/`, `scripts/`, `data/`, `Dockerfile`, `requirements.txt`, `README.md`
-   (all from `backend/`). The root `.gitignore` excludes `backend/data/*`, so copy the files directly, or delete
-   those lines if you push the whole repo.
-4. Push, wait for the build, and open `https://<user>-<space>.hf.space/api/health`. You should see
-   `"status": "ok"`.
-
-Render, Fly.io, Railway and Cloud Run also work: point them at `backend/` and its `Dockerfile` (the container
-listens on `$PORT`, default 7860).
-
-### Step B: frontend on Vercel
-
-1. Push this repository to GitHub.
-2. In Vercel choose **Add New → Project** and import it.
-3. Set **Root Directory** to `frontend`. Vercel detects Vite automatically.
-   (If you leave it at the repo root, the root `vercel.json` runs the same build, so that works as well.)
-4. Add an environment variable `VITE_API_URL` with your Space URL (no trailing slash). Leave it out to ship the
-   demo-mode site.
-5. Click **Deploy**.
-
-`VITE_API_URL` is read at build time, so redeploy after changing it. To lock the API down, set `ALLOWED_ORIGINS` to
-your Vercel URL in the backend's environment (default `*`).
-
-Command-line alternative: `cd frontend && npx vercel`.
-
-> Free Spaces go to sleep when idle. The first request after a pause can take about a minute, and the site shows a
-> "Connecting…" banner and falls back to demo mode with a **Retry connection** button if the backend does not answer.
-
 ## How the evaluation works
 
 `scripts/evaluate.py` treats a catalog item as relevant to a query when its labels match the query's labels. A query
